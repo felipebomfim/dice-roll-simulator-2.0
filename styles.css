@@ -1,0 +1,244 @@
+/* === Reset e Variáveis === */
+:root {
+	--bg-dark: #0f0f12;
+	--bg-card: #1a1a20;
+	--bg-dice: #e8e4dc;
+	--pip-color: #1a1a20;
+	--accent: #f59e0b;
+	--accent-hover: #fbbf24;
+	--text: #f4f4f5;
+	--text-muted: #a1a1aa;
+	--border: #27272a;
+	--shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+	--dice-size: 80px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+}
+
+body {
+	font-family: "Outfit", system-ui, sans-serif;
+	background: var(--bg-dark);
+	color: var(--text);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	overflow-x: hidden;
+}
+
+/* === App Container === */
+.app {
+	width: 100%;
+	max-width: 560px;
+	padding: 2rem 1.5rem;
+}
+
+/* === Header === */
+.header {
+	text-align: center;
+	margin-bottom: 2rem;
+}
+
+.header h1 {
+	font-size: 2rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.subtitle {
+	color: var(--text-muted);
+	font-size: 0.95rem;
+	margin-top: 0.25rem;
+}
+
+/* === Controls === */
+.controls {
+	display: flex;
+	gap: 1.5rem;
+	justify-content: center;
+	margin-bottom: 2rem;
+	flex-wrap: wrap;
+}
+
+.dice-control {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.dice-control label {
+	font-size: 0.875rem;
+	color: var(--text-muted);
+}
+
+.counter {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 0.25rem;
+}
+
+.btn {
+	border: none;
+	cursor: pointer;
+	font-family: inherit;
+	transition: all 0.2s ease;
+}
+
+.btn-counter {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: var(--border);
+	color: var(--text);
+	font-size: 1.25rem;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn-counter:hover {
+	background: var(--accent);
+	color: var(--bg-dark);
+}
+
+.count-value {
+	min-width: 2.5rem;
+	text-align: center;
+	font-size: 1.125rem;
+	font-weight: 600;
+}
+
+/* === Dice Area === */
+.dice-area {
+	position: relative;
+	min-height: 220px;
+	padding: 1.5rem;
+	background: var(--bg-card);
+	border-radius: 20px;
+	border: 1px solid var(--border);
+	margin-bottom: 1.5rem;
+	overflow: hidden;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+#dice-canvas {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	height: 220px;
+	border-radius: 12px;
+}
+
+/* === Actions === */
+.actions {
+	display: flex;
+	gap: 1rem;
+	justify-content: center;
+	margin-bottom: 1.5rem;
+}
+
+.btn-roll {
+	padding: 1rem 2.5rem;
+	font-size: 1.125rem;
+	font-weight: 600;
+	background: var(--accent);
+	color: var(--bg-dark);
+	border-radius: 14px;
+	box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4);
+}
+
+.btn-roll:hover {
+	background: var(--accent-hover);
+	transform: translateY(-2px);
+}
+
+.btn-reset {
+	padding: 1rem 1.5rem;
+	font-size: 1rem;
+	background: var(--bg-card);
+	color: var(--text-muted);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+
+.btn-reset:hover {
+	color: var(--text);
+	border-color: var(--text-muted);
+}
+
+/* === Result === */
+.result {
+	text-align: center;
+	padding: 1rem;
+	background: var(--bg-card);
+	border-radius: 14px;
+	border: 1px solid var(--border);
+	margin-bottom: 1.5rem;
+}
+
+.result-label {
+	font-size: 0.875rem;
+	color: var(--text-muted);
+	margin-bottom: 0.25rem;
+}
+
+.result-value {
+	font-size: 2rem;
+	font-weight: 700;
+	color: var(--accent);
+}
+
+/* === History === */
+.history {
+	background: var(--bg-card);
+	border-radius: 14px;
+	border: 1px solid var(--border);
+	padding: 1rem;
+}
+
+.history h2 {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+	margin-bottom: 0.75rem;
+	font-weight: 600;
+}
+
+.history-list {
+	list-style: none;
+	max-height: 120px;
+	overflow-y: auto;
+}
+
+.history-list li {
+	padding: 0.5rem 0;
+	border-bottom: 1px solid var(--border);
+	font-size: 0.9rem;
+}
+
+.history-list li:last-child {
+	border-bottom: none;
+}
+
+.history-empty {
+	color: var(--text-muted);
+	font-size: 0.875rem;
+}

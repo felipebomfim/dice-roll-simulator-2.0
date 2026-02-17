@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Simulador de Dados D6 | Rolagem de Dados</title>
+		<link rel="stylesheet" href="styles.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<div class="app">
+			<header class="header">
+				<h1>Dice Roller</h1>
+				<p class="subtitle">Simulador de Dados</p>
+			</header>
+
+			<main class="main">
+				<section class="controls">
+					<div class="dice-control">
+						<label for="dice-count">Quantidade de dados</label>
+						<div class="counter">
+							<button
+								type="button"
+								class="btn btn-counter"
+								id="btn-less"
+								aria-label="Menos dados"
+							>
+								−
+							</button>
+							<span class="count-value" id="dice-count">1</span>
+							<button
+								type="button"
+								class="btn btn-counter"
+								id="btn-more"
+								aria-label="Mais dados"
+							>
+								+
+							</button>
+						</div>
+					</div>
+				</section>
+
+				<section class="dice-area" id="dice-area">
+					<canvas id="dice-canvas"></canvas>
+				</section>
+
+				<section class="actions">
+					<button type="button" class="btn btn-roll" id="btn-roll">
+						<span class="btn-text">Rolar</span>
+					</button>
+					<button type="button" class="btn btn-reset" id="btn-reset">
+						Resetar
+					</button>
+				</section>
+
+				<section class="result" id="result-section">
+					<div class="result-label">Total</div>
+					<div class="result-value" id="result-value">0</div>
+				</section>
+
+				<section class="history" id="history-section">
+					<h2>Histórico</h2>
+					<ul class="history-list" id="history-list"></ul>
+				</section>
+			</main>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
